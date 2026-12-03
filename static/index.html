@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume and Cover Letter Writer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Candidate Information Form">
+      <header class="sidebar-header">
+        <h1>Resume &amp; Cover Letter Writer</h1>
+        <p class="subtitle">Enter your details and target job description to generate tailored documents.</p>
+      </header>
+
+      <form id="generator-form" novalidate>
+        <div class="field-group">
+          <label for="name">Full Name <span class="required">*</span></label>
+          <input id="name" name="name" type="text" required placeholder="Jane Doe" />
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label for="email">Email <span class="required">*</span></label>
+            <input id="email" name="email" type="email" required placeholder="jane@example.com" />
+          </div>
+          <div class="field-group">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="+1 555 0100" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="website">Website / Portfolio</label>
+          <input id="website" name="website" type="url" placeholder="https://example.com" />
+        </div>
+
+        <div class="field-group">
+          <label for="work_experience">Work Experience <span class="required">*</span></label>
+          <textarea id="work_experience" name="work_experience" rows="4" required placeholder="Roles, companies, dates, and key achievements..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="education">Education <span class="required">*</span></label>
+          <textarea id="education" name="education" rows="3" required placeholder="Degrees, institutions, graduation years..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="skills">Skills <span class="required">*</span></label>
+          <textarea id="skills" name="skills" rows="2" required placeholder="Python, FastAPI, SQL, System Design..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label for="job_description">Target Job Description <span class="required">*</span></label>
+          <textarea id="job_description" name="job_description" rows="4" required placeholder="Paste the job description here..."></textarea>
+        </div>
+
+        <fieldset class="checkbox-group">
+          <legend>Outputs to Generate</legend>
+          <label class="checkbox-label">
+            <input id="generate_resume" name="generate_resume" type="checkbox" checked />
+            <span>Resume</span>
+          </label>
+          <label class="checkbox-label">
+            <input id="generate_cover_letter" name="generate_cover_letter" type="checkbox" />
+            <span>Cover Letter</span>
+          </label>
+        </fieldset>
+
+        <div id="form-status" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+        <div class="button-row">
+          <button id="generate-btn" type="submit" class="btn btn-primary">Generate</button>
+          <button id="clear-btn" type="button" class="btn btn-secondary">Clear</button>
+        </div>
+      </form>
+    </aside>
+
+    <main class="content">
+      <header class="content-header">
+        <h2>Generated Documents</h2>
+      </header>
+
+      <div id="empty-state" class="empty-state">
+        <p>No documents generated yet. Fill out the form on the left and select <strong>Generate</strong>.</p>
+      </div>
+
+      <section id="resume-section" class="doc-card hidden" aria-labelledby="resume-heading">
+        <div class="doc-card-header">
+          <h3 id="resume-heading">Resume</h3>
+          <div class="doc-actions">
+            <button type="button" class="btn btn-secondary btn-sm copy-btn" data-target="resume-output">Copy</button>
+            <button type="button" class="btn btn-secondary btn-sm export-btn" data-type="resume" data-format="docx" data-target="resume-output">Download Word</button>
+            <button type="button" class="btn btn-secondary btn-sm export-btn" data-type="resume" data-format="pdf" data-target="resume-output">Download PDF</button>
+          </div>
+        </div>
+        <textarea id="resume-output" class="doc-output" rows="18" aria-label="Generated Resume"></textarea>
+      </section>
+
+      <section id="cover-letter-section" class="doc-card hidden" aria-labelledby="cover-letter-heading">
+        <div class="doc-card-header">
+          <h3 id="cover-letter-heading">Cover Letter</h3>
+          <div class="doc-actions">
+            <button type="button" class="btn btn-secondary btn-sm copy-btn" data-target="cover-letter-output">Copy</button>
+            <button type="button" class="btn btn-secondary btn-sm export-btn" data-type="cover_letter" data-format="docx" data-target="cover-letter-output">Download Word</button>
+            <button type="button" class="btn btn-secondary btn-sm export-btn" data-type="cover_letter" data-format="pdf" data-target="cover-letter-output">Download PDF</button>
+          </div>
+        </div>
+        <textarea id="cover-letter-output" class="doc-output" rows="16" aria-label="Generated Cover Letter"></textarea>
+      </section>
+    </main>
+  </div>
+
+  <footer class="corner-attribution" aria-label="Project Authors">
+    <strong>Made by</strong>
+    <ol>
+      <li>Yash Mangal</li>
+      <li>Dhairya Agarwal</li>
+      <li>Parth Bhardwaj</li>
+      <li>Navdeep Jain</li>
+    </ol>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
